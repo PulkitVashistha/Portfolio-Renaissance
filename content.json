@@ -1,0 +1,150 @@
+{
+  "personalInfo": {
+    "name": "Pulkit Vashistha",
+    "location": "Gurugram, Haryana, India",
+    "phone": "+919411670202[cite: 1]",
+    "email": "sharmapulkit43@gmail.com",
+    "profiles": {
+      "linkedIn": "https://linkedin.com/in/pulkit-vashistha-a2361482",
+      "adobeCommunity": "https://experienceleaguecommunities.adobe.com/t5/user/viewprofilepage/user-id/16639683",
+      "website": "Portfolio Website[cite: 1]"
+    },
+    "summary": "AEM Certified Developer and Adobe Experience Cloud Solutions Architect with 6.5 years of experience in Adobe Cloud (AEM, AEMaaCS, Adobe Analytics, Adobe Journey Optimizer, Adobe Campaign Standard, AEP)[cite: 1]. Hands on in JavaScript frameworks (jQuery, ReactJS)[cite: 1]. Proficient in AEM technical stack and web development[cite: 1]. Expertise in Insurance and Ecommerce domains[cite: 1]. Strong problem-solving, analytical, and technical troubleshooting skills[cite: 1]. Recognized as an Adobe Community Advisor on Experience League."
+  },
+  "experience": [
+    {
+      "role": "Software Architect",
+      "company": "Konrad Group",
+      "location": "Gurugram[cite: 1]",
+      "period": "11/2025[cite: 1]",
+      "description": "Project implementation for South American health care and agriculture based firm in AEP/AJO/RTCDP, use case implementation and debugging[cite: 1]. Led Multi-Module, Multi-Language Site AEMaaCS delivery for Canada Based Multi-national Insurance and Wealth Management based company[cite: 1]. AEM EDS different approaches end-to-end POCs and production ready solutioning[cite: 1]."
+    },
+    {
+      "role": "Senior Software Engineer",
+      "company": "EPAM Systems",
+      "location": "Gurugram[cite: 1]",
+      "period": "11/2024 - 11/2025[cite: 1]",
+      "description": "Developed a Content Migration Tool to automate migration of hundreds of pages to AEM using Excel, API data, and customizable mappings for pages, components, and templates[cite: 1]. Enhanced migration efficiency with multithreading, custom workflows, servlets, and OSGi services, integrating third-party APIs for seamless data transformation[cite: 1].",
+      "technologies": ["AEM", "Java", "OSGi", "Content Migration"]
+    },
+    {
+      "role": "Senior Software Developer",
+      "company": "To The New",
+      "location": "Noida[cite: 1]",
+      "period": "08/2019 - 11/2024[cite: 1]",
+      "description": "5 years of web app development utilizing Adobe Cloud Suites (AEM, AEM Guides, Digital Asset Management (DAM), AEM as a Cloud Service, Campaign, AJO, Experience platform) and JavaScript frameworks (jQuery, VueJs, ReactJS)[cite: 1]. Experienced in BFSI industry with Insurance and Ecommerce domains[cite: 1]. Familiarity with web security standards and best practices as have worked on BFSI industry projects[cite: 1].",
+      "technologies": ["AEM", "React", "Vue.js[cite: 1]", "JavaScript", "AEP", "Java[cite: 1]", "Servlets[cite: 1]", "jQuery[cite: 1]", "Sightly (HTL)[cite: 1]", "JSP[cite: 1]"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Max Bögl Renewables",
+      "period": "02/2025 - Present[cite: 1]",
+      "description": "Solely managed Max Bögl Renewables website go-live from development, maintaining Adobe best practices and resolving issues with Adobe support[cite: 1]. Implemented custom DeepL Translation functionality across AEM components with glossary management at AEM level for targeted translations[cite: 1]. Configured dispatcher settings for SEO optimization & URL structure across the website for production readiness[cite: 1].",
+      "technologies": ["AEM as a Cloud Service[cite: 1]", "DeepL", "Dispatcher", "SEO"]
+    },
+    {
+      "name": "TTN Retail",
+      "period": "07/2022 - 11/2024[cite: 1]",
+      "description": "Led the development of master websites for an eCommerce platform using AEM as a Cloud Service (AEMaaCS)[cite: 1]. Integrated React SPA, Adobe Campaign Standard, and AEM Analytics for personalized user experiences, along with implementing dynamic typeahead search using GraphQL to fetch Magento content[cite: 1]. Successfully implemented Adobe Journey Optimizer to launch campaigns[cite: 1]. Played a key role in using AEM as a Headless CMS, enabling seamless product listing, detailed product pages, and order purchase journeys[cite: 1].",
+      "technologies": ["AEMaaCS", "React", "Adobe Campaign Standard[cite: 1]", "Analytics", "AJO", "GraphQL[cite: 1]", "Magento[cite: 1]"]
+    },
+    {
+      "name": "PWC Viewpoint",
+      "period": "03/2023 - 11/2024[cite: 1]",
+      "description": "Worked extensively on AEM Guides and Adobe XML Add-On for DITA-based content authoring to create a robust CMS for regulatory and technical content[cite: 1]. Developed a web application for PwC's Viewpoint platform, handling protected/licensed content for 15 territories and managing over 50,000 pages with complex syndication scenarios[cite: 1]. Implemented dynamic templates, experience fragments, and integrated Adobe Target for personalized user experiences[cite: 1]. Collaborated with the DevOps team to manage server configurations, dispatcher/CDN setups, and ensure seamless deployment in an AEM 6.5 environment with high availability[cite: 1].",
+      "technologies": ["AEMaaCS", "AEM Guides", "DITA", "XML", "Adobe Target[cite: 1]", "DevOps[cite: 1]", "AEM 6.5[cite: 1]"]
+    },
+    {
+      "name": "Maxlife Product Launch Track",
+      "period": "08/2019 - 06/2021[cite: 1]",
+      "description": "Extensively worked on AEM Forms and integrated Billdesk and Paytm payment gateways, ensuring seamless server-to-server payment flows and secure transactions using Jose encryption[cite: 1]. Leveraged AEM 6.2 and Java-based technologies to build a robust B2C platform for faster product launches and intelligent buying journeys[cite: 1].",
+      "technologies": ["AEM Forms", "Java", "Payment Gateway", "Jose Encryption", "AEM 6.2[cite: 1]"]
+    }
+  ],
+  "skills": {
+    "adobeSuite": [
+      "AEM(6.2-6.5)[cite: 1]",
+      "AEMaaCS[cite: 1]",
+      "AEP[cite: 1]",
+      "Adobe Analytics[cite: 1]",
+      "AJO[cite: 1]",
+      "Adobe Campaign Standard[cite: 1]",
+      "Adobe Commerce[cite: 1]",
+      "Adobe Launch"
+    ],
+    "adobeExperiencePlatform": [
+      "AEP Architecture[cite: 1]",
+      "Schemas[cite: 1]",
+      "Profiles and Audiences CDP (Customer Data Platform)[cite: 1]",
+      "Analytics[cite: 1]"
+    ],
+    "languages": [
+      "Java[cite: 1]",
+      "JavaScript[cite: 1]",
+      "HTL[cite: 1]",
+      "GraphQL[cite: 1]",
+      "SQL",
+      "JSP[cite: 1]"
+    ],
+    "frameworks": [
+      "React[cite: 1]",
+      "VueJs[cite: 1]",
+      "jquery[cite: 1]",
+      "OSGI[cite: 1]",
+      "Apache Sling[cite: 1]",
+      "AEM Forms[cite: 1]"
+    ],
+    "infrastructure": [
+      "Dispatcher[cite: 1]",
+      "docker[cite: 1]",
+      "CDN[cite: 1]",
+      "GIT[cite: 1]",
+      "Maven",
+      "Jenkins"
+    ],
+    "aemSpecifics": [
+      "AEM building blocks[cite: 1]",
+      "Touch UI[cite: 1]",
+      "Sling Models[cite: 1]",
+      "Sling Servlets[cite: 1]",
+      "JCR Queries[cite: 1]",
+      "editable templates[cite: 1]",
+      "experience fragments[cite: 1]",
+      "workflows[cite: 1]",
+      "tagging[cite: 1]",
+      "Cache[cite: 1]"
+    ]
+  },
+  "certificationsAndAwards": [
+    {
+      "title": "AEM Sites Developer Expert Certificate[cite: 1]",
+      "issuer": "Adobe",
+      "period": "08/2020 - 08/2026[cite: 1]",
+      "details": "(3 times certified)[cite: 1]"
+    },
+    {
+      "title": "AJO Developer Expert Certificate[cite: 1]",
+      "issuer": "Adobe",
+      "period": "03/2026 - 03/2028[cite: 1]"
+    },
+    {
+      "title": "Adobe Community Advisor",
+      "issuer": "Experience League",
+      "period": "2023 - Present",
+      "description": "Recognized as an Adobe Community Advisor for contributions to the Experience League community."
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Tech Computer Science and Engineering[cite: 1]",
+      "institution": "ABES Engineering College[cite: 1]",
+      "location": "Ghaziabad[cite: 1]",
+      "period": "08/2015 - 07/2019[cite: 1]"
+    },
+    {
+      "degree": "Intermediate Science[cite: 1]",
+      "institution": "Delhi Public School[cite: 1]"
+    }
+  ]
+}

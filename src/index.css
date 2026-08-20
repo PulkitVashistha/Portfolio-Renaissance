@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Amsterline';
+  src: url('/fonts/Amsterline.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+body {
+  @apply bg-parchment text-ink font-body antialiased;
+  background-color: #f4eee0;
+  /* EB Garamond Italic is the site's one running typeface now — inherited
+     here so every element gets it by default; .font-signature (Amsterline,
+     the name/signature treatment) opts back out below. */
+  font-style: italic;
+}
+
+/* Each full-page section snaps to the top of the viewport and refuses to
+   let a fast scroll/trackpad flick skip past it. */
+.snap-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* The footer trails the last snap-section in normal flow. Without its own
+   snap-align, a mandatory y-snap container has nowhere valid to land once
+   scrolled into it and springs back to the last section — the "auto-hide"
+   glitch. Registering it as a (non-forced) snap target fixes that. */
+.snap-footer {
+  scroll-snap-align: start;
+}
+
+@media (max-width: 1023px) {
+  /* Content-heavy sections can legitimately run taller than one phone
+     screen; forcing a hard stop there traps the user mid-section. */
+  html {
+    scroll-snap-type: y proximity;
+  }
+}
+
+::selection {
+  @apply bg-gold/30 text-ink;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #e6dcc3;
+}
+::-webkit-scrollbar-thumb {
+  background: #b0812f;
+  border-radius: 999px;
+}
+
+.font-display,
+.font-accent {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+}
+
+/* Amsterline has no italic face of its own — a synthetic slant on top of
+   its existing swashes just muddies it, so this is the one place that
+   opts out of the site-wide italic. */
+.font-signature {
+  font-style: normal;
+}
+
+/*
+ * "Liquid glass" panels — iOS-style frosted surfaces that keep text legible
+ * over the fixed fresco backdrop while still reading as transparent glass:
+ * a strong blur + saturation boost for the frosted body, a soft diagonal
+ * sheen for the curved-glass highlight, and an inset top/bottom pair for
+ * the lit edge / depth that sells the "material".
+ */
+.glass-panel {
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.06) 30%,
+    rgba(251, 248, 240, 0) 60%
+  );
+  background-color: rgba(251, 248, 240, 0.1);
+  backdrop-filter: blur(28px) saturate(1.8);
+  -webkit-backdrop-filter: blur(28px) saturate(1.8);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 1px rgba(35, 26, 19, 0.05),
+    0 20px 45px -22px rgba(35, 26, 19, 0.35);
+}
+
+.glass-panel-dark {
+  /* A dark panel needs far more fill than a light one to still read as
+     "dark" once it sits over a pale fresco — 10% ink here just tints the
+     stone underneath instead of hosting legible light text. */
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.03) 30%,
+    rgba(35, 26, 19, 0) 60%
+  );
+  background-color: rgba(28, 20, 14, 0.68);
+  backdrop-filter: blur(30px) saturate(1.6);
+  -webkit-backdrop-filter: blur(30px) saturate(1.6);
+  border: 1px solid rgba(216, 177, 92, 0.28);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.12),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.3),
+    0 20px 45px -22px rgba(0, 0, 0, 0.45);
+}
+
+/*
+ * Aged-parchment text cards — the big text panels (About, Experience,
+ * Tools, Contact, Portfolio) render as the *actual* card-bg.png scan,
+ * torn edges and all, rather than its texture poured into a clean
+ * rounded rectangle. mask-image clips the element to the scan's own
+ * alpha silhouette (stretched to the card's box), so every side reads
+ * as genuinely ragged, not just decorated. Because box-shadow can't
+ * follow a mask, the "lifted off the fresco" depth comes from
+ * filter:drop-shadow() instead — the same technique used behind the
+ * figure cutouts — which does trace the irregular edge.
+ */
+.card-bg {
+  background-image: url('/images/card-bg-shape.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  -webkit-mask-image: url('/images/card-bg-shape.png');
+  mask-image: url('/images/card-bg-shape.png');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  filter: drop-shadow(0 4px 10px rgba(35, 26, 19, 0.25))
+    drop-shadow(0 26px 46px rgba(35, 26, 19, 0.45))
+    drop-shadow(0 0 55px rgba(138, 100, 35, 0.4));
+}
+
+/* Same technique as .card-bg, pointed at the second parchment scan
+   (card-bg-2.png — a burnt-edge strip rather than a torn one) for the
+   portfolio project cards specifically. Using the -trim variant (cropped
+   to its own alpha bbox, same as the loader/hero art) rather than the raw
+   scan: the source PNG carries a much bigger transparent margin than the
+   other card art (~11% on top alone), and at mask-size:100% 100% that
+   margin scales up right along with the card — with the untrimmed image,
+   sensible padding still left text sitting outside the visible paper. */
+.card-bg-2 {
+  background-image: url('/images/card-bg-2-trim.png');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  -webkit-mask-image: url('/images/card-bg-2-trim.png');
+  mask-image: url('/images/card-bg-2-trim.png');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  filter: drop-shadow(0 4px 10px rgba(35, 26, 19, 0.25))
+    drop-shadow(0 20px 38px rgba(35, 26, 19, 0.4));
+}
+
+.glass-chip {
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0) 55%
+  );
+  background-color: rgba(251, 248, 240, 0.1);
+  backdrop-filter: blur(16px) saturate(1.7);
+  -webkit-backdrop-filter: blur(16px) saturate(1.7);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5);
+}
+
+/* small decorative rule used under headings, evokes an illuminated-manuscript flourish */
+.rule-flourish {
+  position: relative;
+}
+.rule-flourish::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin-top: 18px;
+  background: linear-gradient(90deg, #b0812f, transparent);
+}
+.rule-flourish.center::after {
+  margin-left: auto;
+  margin-right: auto;
+  background: linear-gradient(90deg, transparent, #b0812f, transparent);
+}
+
+.text-outline {
+  -webkit-text-stroke: 1px rgba(35, 26, 19, 0.18);
+  color: transparent;
+}
+
+/* Certification cards sit on top of a busy painting (last-supper.png), so
+   they need a near-opaque backing rather than the barely-there .glass-chip
+   used elsewhere — that's what was making them hard to read. */
+.cert-card {
+  background-color: rgba(251, 248, 240, 0.9);
+  backdrop-filter: blur(10px) saturate(1.3);
+  -webkit-backdrop-filter: blur(10px) saturate(1.3);
+  border: 1px solid rgba(176, 129, 47, 0.5);
+  box-shadow:
+    0 2px 6px rgba(35, 26, 19, 0.3),
+    0 14px 26px -12px rgba(35, 26, 19, 0.55);
+}
+
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
